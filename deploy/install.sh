@@ -1,10 +1,14 @@
 #!/bin/bash
 set -e
-TARGET=it490-001@100.99.140.21 
-
-
+ 
 NAME=$1
 VERSION=$2
+TARGET=$3
+
+if [ -z "$TARGET" ]; then
+	echo "no target ip given"
+	exit 1
+fi
 
 FILE=$HOME/bundles/$NAME-$VERSION.tgz
 
@@ -16,6 +20,7 @@ fi
 
 
 scp $FILE $TARGET:/tmp 
-ssh $TARGET "mkdir -p ~/qa_test && tar -xzf /tmp/$NAME-$VERSION.tgz -C ~/qa_test"
+#ssh $TARGET "mkdir -p ~/qa_test && tar -xzf /tmp/$NAME-$VERSION.tgz -C ~/qa_test"
+php send_install.php "$TARGET" "$NAME" "$VERSION"
 
-echo "installed bundle: $NAME-v$VERSION to qa"
+echo "installed bundle: $NAME-v$VERSION to qa on $TARGET"
