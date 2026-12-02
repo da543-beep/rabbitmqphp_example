@@ -451,7 +451,7 @@ function doGetRecommendations($user_name, $genre){
 		return [ 'success' => false, 'message' => 'Database unavialable']; 
 	}
 	try {
-		$sql = "SELECT gameID AS g.game_ID, game_name AS game_name, g.genre FROM library l JOIN games g ON g.gameID=l.game-ID where 1.user_name = ?";
+		$sql = "SELECT gameID AS g.game_ID, game_name AS game_name, g.genre FROM library l JOIN games g ON g.gameID=l.game-ID where l.user_name = ?";
 		$type ='s';
 		$params = [$user_name];
 		if($genre != ''){ 
