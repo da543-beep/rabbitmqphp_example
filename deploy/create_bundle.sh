@@ -10,7 +10,7 @@ echo "next version of $NAME is $VERSION"
 
 FILE=$HOME/bundles/$NAME-$VERSION.tgz
 
-tar -czf "$FILE" -C "$(dirname "$SOURCE")" --exclude=.git "$(basename "$SOURCE")"
+tar -czf "$FILE" -C "$SOURCE" --exclude=.git --exclude=testRabbitMQ.ini "."
 
 echo "created file $FILE"
 
