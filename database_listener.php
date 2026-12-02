@@ -382,13 +382,13 @@ function doAddToLibrary($username, $game_id){
 		return ['success' => false, 'message' => 'DB unavailable'];
 	}
 	try{
-		$stmt = $db->prepare("INSERT INTO library (user_name, game_id) VALUES(?, ?)");
-		$stmt->bind_param('si', $username, $game_id);
+		$stmt = $db->prepare("INSERT INTO library (user_name, game_id, genre) VALUES(?, ?, ?)");
+		$stmt->bind_param('si', $username, $game_id, $genre);
 		$stmt->execute();
 		$stmt->close();
 		$db->close();
 
-		echo "Added game: " . $game_id ." to library of ". $username . PHP_EOL;
+		echo "Added game: " . $game_id ." to library of ". $username . " and added genre " . PHP_EOL;
 
 		return ['success' => true, 'message: ' => 'Game added successful!', 'game' => $game_id ];
 
@@ -451,8 +451,8 @@ function doGetRecommendations($user_name, $genre){
 		return [ 'success' => false, 'message' => 'Database unavialable']; 
 	}
 	try {
-		$sql = "SELECT gameID AS g.game_ID, game_name AS game_name, g.genre FROM library l JOIN games g ON g.gameID=l.game-ID where l.user_name = ?";
-		$type ='s';
+		$sql = "SELECT g.gameID AS game_ID, g.name AS game_name, g.genre FROM library l JOIN games g ON g.gameID=l.game_ID where l.user_name = ?";
+		$types ='s';
 		$params = [$user_name];
 		if($genre != ''){ 
 			$sql .= " AND CONCAT(', ', g.games, ', ') LIKE ?";
@@ -462,7 +462,7 @@ function doGetRecommendations($user_name, $genre){
 		$stmt=$db->prepare($sql);
 		$stmt->bind_param($types, ...$params);
 		$stmt->execute();
-		$games = $stmt->get_result()->fetch_all(MYSQL_ASSOC);
+		$games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 		$stmt->close();
 		$db->close();
 		echo "Recommending " . $genre . " for " . $user_name . "Count " . count($games) . PHP_EOL;
@@ -529,10 +529,10 @@ function requestProcessor($request)
 		return $result;
 		break;
 	case 'add_to_library':
-		if(!isset($request['username'], $request['game_id'])){
+		if(!isset($request['username'], $request['game_id'], $request['genre'])){
 			return ['success' => false, 'message' => 'Missing Fields'];
 	}
-		$result = doAddToLibrary($request['username'], $request['game_id']);
+		$result = doAddToLibrary($request['username'], $request['game_id'], $request['genre']);
 		echo "replying: " . json_encode($result) . PHP_EOL;
 		return $result;
 		break;
