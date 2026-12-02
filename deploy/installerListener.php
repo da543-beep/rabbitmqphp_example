@@ -7,7 +7,16 @@ require_once(__DIR__ . '/../rabbitMQLib.inc');
 function doInstall($name, $version)
 {
 
-$repoDir = __DIR__ . '/..'; 
+global $argv;
+
+$repoDir = __DIR__ . '/..';
+$ini = parse_ini_file(__DIR__ . '/deploy.ini', true);
+$section= $ini[$argv[1]];
+
+if (isset($section['INSTALL_DIR'])) {
+	$repoDir=$section['INSTALL_DIR'];
+}
+
 
 $file= "/tmp/" . $name . "-" . $version . ".tgz";
 $cmd= "cd " . $repoDir . " && tar -xzf " . $file;
