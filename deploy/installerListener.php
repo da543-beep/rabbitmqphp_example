@@ -6,8 +6,11 @@ require_once(__DIR__ . '/../rabbitMQLib.inc');
 
 function doInstall($name, $version)
 {
+
+$repoDir = __DIR__ . '/..'; 
+
 $file= "/tmp/" . $name . "-" . $version . ".tgz";
-$cmd= "__DIR__/.. && tar -xzf " . $file . " -C ~/qa_test";
+$cmd= "cd " . $repoDir . " && tar -xzf " . $file .;
 exec($cmd, $output, $code);
 if ( $code == 0)
   return array('status' => 'ok', 'message' => "bundle $name-$version was installed");
