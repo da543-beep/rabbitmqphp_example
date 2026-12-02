@@ -4,6 +4,73 @@ require_once('path.inc');
 require_once('get_host_info.inc');
 require_once('rabbitMQLib.inc');
 
+//working on MFA, created the sendMFACode function
+//need to change logic in doLogin and login case statement
+//also added the mfa in the requestProcessor case statement
+require_once "Mail.php";
+require_once "Mail/smtp.php";
+function sendMFACode($username)
+{
+	$host = "ssl://smtp.gmail.com";
+	$smtpUsername = getenv("ADMIN_EMAIL");
+	$password = getenv("ADMIN_PASSWORD");
+	$port = "465";
+
+	$db = getDb();
+	$mfa_code = random_int(100000, 999999);
+
+	//getting the email address based on the username
+	$stmt = $db->prepare("SELECT email FROM users WHERE username = ?");
+	$stmt->bind_param('s', $username);
+	$stmt->execute();
+	$stmt->bind_result($email);
+	$found = $stmt->fetch();
+	$stmt->close;
+	
+	//inserting code into table at that username
+	$stmt = $db->prepare("UPDATE users SET mfa_code = ? WHERE username = ?");
+	$stmt->bind_param('is', $mfa_code, $username);
+	$stmt->execute();
+	$stmt->close();
+
+
+	$db->close();
+
+	
+
+	echo "User and email found";
+	$to = $email;
+	$email_from = $smtpUsername;
+	
+	$email_subject = "Your Multi Factor Authentication Code";
+	$email_body = "Your MFA Code is $mfa_code";
+	$email_address = $smtpUsername;
+	$content = "text/html; charset=utf-8";
+	$mime = "1.0";
+
+	$headers = array (
+		'From' => $email_from,
+		'To' => $to,
+		'Subject' => $email_subject,
+		'Reply-To' => $email_address,
+		'MIME-Version' => $mime,
+		'Content-Type' => $content);
+
+	$params = array (
+		'host' => $host,
+		'port' => $port,
+		'auth' => true,
+		'username' => $smtpUsername,
+		'password' => $password);
+
+	$smtp = Mail::factory ('smtp', $params);
+	$mail = $stmt->send($to, $headers, $email_body);
+	
+	return ['success' => true];
+
+}
+
+
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 function getDb()
@@ -45,8 +112,9 @@ function doRegistration($username, $email, $password)
 
 
     try {
+	$hash=password_hash($password, PASSWORD_DEFAULT);
         $stmt = $db->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
-        $stmt->bind_param('sss', $username, $email, $password);
+        $stmt->bind_param('sss', $username, $email, $hash);
         $stmt->execute();
         $stmt->close();
         $db->close();
@@ -113,14 +181,14 @@ function doLogin($username, $password){
 			return ['success' => false, 'message' => 'Database unavailable'];
 		}
 	try {
-        $stmt = $db->prepare("SELECT password FROM users WHERE username = ?");
+        $stmt = $db->prepare("SELECT password, email FROM users WHERE username = ?");
         $stmt->bind_param('s', $username);
 	$stmt->execute();
-	$stmt->bind_result($storedPassword);
+	$stmt->bind_result($storedPassword, $email);
 	$found = $stmt->fetch();
 	$stmt->close();
 
-	if ($found && ($password===$storedPassword)) {
+	if ($found && password_verify($password, $storedPassword)) {
 		$sessionKey = bin2hex(random_bytes(32));
 		$stmt = $db->prepare("UPDATE users SET session_key = ?, session_expires = DATE_ADD(NOW(), INTERVAL 10 MINUTE) WHERE username=?");
 		$stmt->bind_param('ss', $sessionKey, $username);
@@ -131,7 +199,7 @@ function doLogin($username, $password){
 		 
 		
 		echo "Logged in user: " . $username. PHP_EOL;
-		return ['success' => true, 'username'=> $username, 'session_key' => $sessionKey];
+		return ['success' => true, 'username'=> $username,'email' => $email, 'session_key' => $sessionKey];
 	}
 
         echo "Failed login for user: " . $username . PHP_EOL;  
@@ -333,14 +401,14 @@ function doAddToLibrary($username, $game_id){
 	}
 }
 
-function doAddReview($user_name, $game_id, $rating, $review_text){
+function doAddReview($user_name, $game_id, $rating, $review_text, $game_name, $genre){
 	$db = getDB();
 	if($db === null) {
 		return ['success' => false, 'message' => 'DB unavailable'];
 	}
 	try{
-		$stmt = $db->prepare("INSERT INTO reviews(user_name, game_id, rating, review_text) VALUES (?, ?, ?, ?)");
-		$stmt->bind_param("siss", $user_name, $game_id, $rating, $review_text);
+		$stmt = $db->prepare("INSERT INTO reviews(user_name, game_id, rating, review_text, game_name, genre) VALUES (?, ?, ?, ?, ?, ?)");
+		$stmt->bind_param("sissss", $user_name, $game_id, $rating, $review_text, $game_name, $genre);
 		$stmt->execute();
 		$db->close();
 
@@ -374,7 +442,27 @@ function doGetReview($game_id){
 		return ['success' => false, 'message' => 'Could not load review'];
 	}
 }
- 
+
+function doGetRecommendations($genre){
+	echo "this shit better work";
+	$db = getDB();
+	echo "this shit better work";
+	if ($db === null){
+		return [ 'success' => false, 'message' => 'Database unavialable']; 
+	}
+	try {
+	$sql = "SELECT game_id, game_name, genre, ROUND(AVG(CAST(rating AS FLOAT(3,1))), 2) AS average_rating, COUNT(*) AS total_reviews FROM reviews WHERE rating REGEXP '^[0-5]$' GROUP BY game_id, game_name, genre ORDER BY average_rating DESC, total_reviews DESC LIMIT 10";
+	$result = $db->query($sql);
+	$games = $result->fetch_all(MYSQLI_ASSOC);
+	$db->close();
+	return [ 'success' => true, 'count' =>count($games), 'games' => $games];
+	} catch (mysqli_sql_exception $e) {
+		error_log("Recommendation error: " . $e->getMessage());
+		$db->close();
+		return [ 'success' => false, 'message' => 'Could not load recommendations'];
+	}
+}
+
 function requestProcessor($request)
 {
     echo "received request of type: " . ($request['type'] ?? 'none') . PHP_EOL;
@@ -446,7 +534,7 @@ function requestProcessor($request)
 		return $result;
 		break;
 	case 'add_review':
-		$result = doAddReview($request['user_name'], $request['game_id'], $request['rating'], $request['review_text']);
+		$result = doAddReview($request['user_name'], $request['game_id'], $request['rating'], $request['review_text'], $request['game_name'], $request['genre']);
 		echo "replying: " . json_encode($result) . PHP_EOL;
 		return $result;
 		break;
@@ -454,10 +542,22 @@ function requestProcessor($request)
 		$result = doGetReview($request['game_id']);
 		echo "replying: " . json_encode($result) . PHP_EOL;
 		return $result;
-		break;	
+		break;
+	case 'get_rec':
+		echo "this shit better work";
+		$result = doGetRecommendations($request['genre']);
+		echo "replying: " . json_encode($result) . PHP_EOL;
+		return $result;
+		break;
+	case 'mfa': //added this case for mfa
+		$result = SendMFACode($request['username']);
+		echo "replying: ". json_encode(result . PHP_EOL);
+		return $result;
+		break;
 	default:
 		echo "Unknown Request Type";
 		return ['success' => false, 'message' => 'Unknown request type'];
+
 		break;		
     }		
     return ['success' => false, 'message' => 'Unknown request type'];
