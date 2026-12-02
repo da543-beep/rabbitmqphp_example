@@ -443,7 +443,7 @@ function doGetReview($game_id){
 	}
 }
 
-function doGetRecommendations($genre){
+function doGetRecommendations($user_name, $genre){
 	echo "this shit better work";
 	$db = getDB();
 	echo "this shit better work";
@@ -451,11 +451,22 @@ function doGetRecommendations($genre){
 		return [ 'success' => false, 'message' => 'Database unavialable']; 
 	}
 	try {
-	$sql = "SELECT game_id, game_name, genre, ROUND(AVG(CAST(rating AS FLOAT(3,1))), 2) AS average_rating, COUNT(*) AS total_reviews FROM reviews WHERE rating REGEXP '^[0-5]$' GROUP BY game_id, game_name, genre ORDER BY average_rating DESC, total_reviews DESC LIMIT 10";
-	$result = $db->query($sql);
-	$games = $result->fetch_all(MYSQLI_ASSOC);
-	$db->close();
-	return [ 'success' => true, 'count' =>count($games), 'games' => $games];
+		$sql = "SELECT gameID AS g.game_ID, game_name AS game_name, g.genre FROM library l JOIN games g ON g.gameID=l.game-ID where 1.user_name = ?";
+		$type ='s';
+		$params = [$user_name];
+		if($genre != ''){ 
+			$sql .= " AND CONCAT(', ', g.games, ', ') LIKE ?";
+			$type .= 's';
+			$params[] = '%, '. addcslashes($genre, '%_\\') . ', %';
+		}
+		$stmt=$db->prepare($sql);
+		$stmt->bind_param($types, ...$params);
+		$stmt->execute();
+		$games = $stmt->get_result()->fetch_all(MYSQL_ASSOC);
+		$stmt->close();
+		$db->close();
+		echo "Recommending " . $genre . " for " . $user_name . "Count " . count($games) . PHP_EOL;
+		return [ 'success' => true, 'genre' => $genre, 'count' =>count($games), 'games' => $games];
 	} catch (mysqli_sql_exception $e) {
 		error_log("Recommendation error: " . $e->getMessage());
 		$db->close();
@@ -545,7 +556,7 @@ function requestProcessor($request)
 		break;
 	case 'get_rec':
 		echo "this shit better work";
-		$result = doGetRecommendations($request['genre']);
+		$result = doGetRecommendations($result['username'], $request['genre']);
 		echo "replying: " . json_encode($result) . PHP_EOL;
 		return $result;
 		break;
