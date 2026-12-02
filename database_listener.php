@@ -30,8 +30,8 @@ function sendMFACode($username)
 	//inserting code into table at that username
 	$stmt = $db->prepare("UPDATE users SET mfa_code = ? WHERE username = ?");
 	$stmt->bind_param('is', $mfa_code, $username);
-	$stmt->execute;
-	$stmt->close;
+	$stmt->execute();
+	$stmt->close();
 
 
 	$db->close();
@@ -63,7 +63,7 @@ function sendMFACode($username)
 		'username' => $smtpUsername,
 		'password' => $password);
 
-	$stmt = Mail::factory ('smtp', $params);
+	$smtp = Mail::factory ('smtp', $params);
 	$mail = $stmt->send($to, $headers, $email_body);
 	
 	return ['success' => true];
