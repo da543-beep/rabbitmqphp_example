@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ .'/SdLogs.php';
+require_once __DIR__ .'/SdLog.php';
 $paths = explode (':', getenv('W_Logs') ?: '');
 $files = [];
 foreach ($paths as $path) {
