@@ -10,7 +10,7 @@ function doInstall($name, $version)
 $repoDir = __DIR__ . '/..'; 
 
 $file= "/tmp/" . $name . "-" . $version . ".tgz";
-$cmd= "cd " . $repoDir . " && tar -xzf " . $file .;
+$cmd= "cd " . $repoDir . " && tar -xzf " . $file;
 exec($cmd, $output, $code);
 if ( $code == 0)
   return array('status' => 'ok', 'message' => "bundle $name-$version was installed");
