@@ -1,7 +1,6 @@
 
 <?php
-
-require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 use PhpAmqpLib\Connection\AMQPStreamConnection;
 use PhpAmqpLib\Message\AMQPMessage;
 
@@ -24,7 +23,7 @@ function sendLog($message, $service = 'system', $level = 'ERROR'){
 	}
 }
 
-if (isset($_['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__){
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__){
 		$service = $argv[1] ?? 'system';
 		$level = $argv[2] ?? 'INFO';
 		$message = $argv[3] ?? '';

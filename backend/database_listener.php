@@ -1,8 +1,8 @@
 #!/usr/bin/php
 <?php
-require_once('path.inc');
-require_once('get_host_info.inc');
-require_once('rabbitMQLib.inc');
+require_once __DIR__ . '/../path.inc';
+require_once __DIR__ . '/../get_host_info.inc';
+require_once __DIR__ . '/../rabbitMQLib.inc';
 
 //working on MFA, created the sendMFACode function
 //need to change logic in doLogin and login case statement
@@ -75,7 +75,7 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 function getDb()
 {
-    $ini = parse_ini_file(__DIR__ . '/db.ini', true);
+    $ini = parse_ini_file(__DIR__ . '/../db.ini', true);
     if ($ini === false || !isset($ini['database'])) {
         echo "db.ini is missing or has no [database] section" . PHP_EOL;
         return null;
@@ -375,20 +375,20 @@ function doGetLibrary($username){
 	}
 }
 
-function doAddToLibrary($username, $game_id){
+function doAddToLibrary($username, $game_id, $genre){
 
 	$db = getDb();
 	if ($db === null) {
 		return ['success' => false, 'message' => 'DB unavailable'];
 	}
 	try{
-		$stmt = $db->prepare("INSERT INTO library (user_name, game_id) VALUES(?, ?)");
-		$stmt->bind_param('si', $username, $game_id);
+		$stmt = $db->prepare("INSERT INTO library (user_name, game_id, genre) VALUES(?, ?, ?)");
+		$stmt->bind_param('sis', $username, $game_id, $genre);
 		$stmt->execute();
 		$stmt->close();
 		$db->close();
 
-		echo "Added game: " . $game_id ." to library of ". $username . PHP_EOL;
+		echo "Added game: " . $game_id ." to library of ". $username . " and added genre " . $genre . PHP_EOL;
 
 		return ['success' => true, 'message: ' => 'Game added successful!', 'game' => $game_id ];
 
@@ -443,7 +443,7 @@ function doGetReview($game_id){
 	}
 }
 
-function doGetRecommendations($genre){
+function doGetRecommendations($user_name, $genre){
 	echo "this shit better work";
 	$db = getDB();
 	echo "this shit better work";
@@ -451,11 +451,22 @@ function doGetRecommendations($genre){
 		return [ 'success' => false, 'message' => 'Database unavialable']; 
 	}
 	try {
-	$sql = "SELECT game_id, game_name, genre, ROUND(AVG(CAST(rating AS FLOAT(3,1))), 2) AS average_rating, COUNT(*) AS total_reviews FROM reviews WHERE rating REGEXP '^[0-5]$' GROUP BY game_id, game_name, genre ORDER BY average_rating DESC, total_reviews DESC LIMIT 10";
-	$result = $db->query($sql);
-	$games = $result->fetch_all(MYSQLI_ASSOC);
-	$db->close();
-	return [ 'success' => true, 'count' =>count($games), 'games' => $games];
+		$sql = "SELECT g.gameID AS game_ID, g.name AS game_name, g.genre FROM library l JOIN games g ON g.gameID=l.game_ID where l.user_name = ?";
+		$types ='s';
+		$params = [$user_name];
+		if($genre != ''){ 
+			$sql .= " AND CONCAT(', ', g.games, ', ') LIKE ?";
+			$type .= 's';
+			$params[] = '%, '. addcslashes($genre, '%_\\') . ', %';
+		}
+		$stmt=$db->prepare($sql);
+		$stmt->bind_param($types, ...$params);
+		$stmt->execute();
+		$games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+		$stmt->close();
+		$db->close();
+		echo "Recommending " . $genre . " for " . $user_name . "Count " . count($games) . PHP_EOL;
+		return [ 'success' => true, 'genre' => $genre, 'count' =>count($games), 'games' => $games];
 	} catch (mysqli_sql_exception $e) {
 		error_log("Recommendation error: " . $e->getMessage());
 		$db->close();
@@ -518,10 +529,10 @@ function requestProcessor($request)
 		return $result;
 		break;
 	case 'add_to_library':
-		if(!isset($request['username'], $request['game_id'])){
+		if(!isset($request['username'], $request['game_id'], $request['game_genre'])){
 			return ['success' => false, 'message' => 'Missing Fields'];
 	}
-		$result = doAddToLibrary($request['username'], $request['game_id']);
+		$result = doAddToLibrary($request['username'], $request['game_id'], $request['game_genre']);
 		echo "replying: " . json_encode($result) . PHP_EOL;
 		return $result;
 		break;
@@ -544,8 +555,7 @@ function requestProcessor($request)
 		return $result;
 		break;
 	case 'get_rec':
-		echo "this shit better work";
-		$result = doGetRecommendations($request['genre']);
+		$result = doGetRecommendations($result['username'], $request['genre']);
 		echo "replying: " . json_encode($result) . PHP_EOL;
 		return $result;
 		break;
@@ -564,7 +574,7 @@ function requestProcessor($request)
 
     
 }
-$server = new rabbitMQServer('testRabbitMQ.ini', 'testServer');
+$server = new rabbitMQServer(__DIR__ . '/../testRabbitMQ.ini', 'testServer');
 
 echo "database listener started, waiting for requests..." . PHP_EOL;
 $server->process_requests('requestProcessor');
