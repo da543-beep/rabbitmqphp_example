@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 use PhpAmqpLib\Connection\AMQPStreamConnection;
 $queueName = getenv('LOG_QUEUE');
 if (!$queueName){
@@ -10,7 +10,7 @@ $channel = $connection->channel();
 $channel->exchange_declare('LoggingExchange', 'fanout', false, true, false);
 $channel->queue_declare($queueName, false, true, false, false);
 $channel->queue_bind($queueName, 'LoggingExchange');
-$logDir = __DIR__ . '/logs';
+$logDir = __DIR__ . '/../logs';
 if(!is_dir($logDir)){
 	mkdir($logDir, 0750, true);
 }
@@ -36,7 +36,7 @@ $callback = function ($msg) use ($logFile) {
 };
 
 $channel->basic_qos(null, 1, null);
-$channel->basic_consume($queueName, '', false, false, false, false, $callback);
+$channel->basic_consume($queueName, '', false, true, false, false, $callback);
 while (count($channel->callbacks)){
 	$channel->wait();
 }

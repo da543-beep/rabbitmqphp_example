@@ -75,7 +75,7 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 function getDb()
 {
-    $ini = parse_ini_file(__DIR__ . '/db.ini', true);
+    $ini = parse_ini_file(__DIR__ . '/../db.ini', true);
     if ($ini === false || !isset($ini['database'])) {
         echo "db.ini is missing or has no [database] section" . PHP_EOL;
         return null;
@@ -574,7 +574,7 @@ function requestProcessor($request)
 
     
 }
-$server = new rabbitMQServer('database.ini', 'testServer');
+$server = new rabbitMQServer(__DIR__ . '/../testRabbitMQ.ini', 'testServer');
 
 echo "database listener started, waiting for requests..." . PHP_EOL;
 $server->process_requests('requestProcessor');
