@@ -9,7 +9,7 @@ foreach ($files as $file) {
 	if  (!is_file($file) || !is_readable($file)) {
 		continue;
 	}
-	$postions[$file] = filesize($file);
+	$positions[$file] = filesize($file);
 }
 
 if (empty($positions)) {
@@ -31,11 +31,11 @@ while (true) {
 				while (($line = fgets($handle)) !== false) {
 					$line = trim($line);
 					if ($line !== '') {
-						SendLog($line, 'watcher', 'ERROR');
+						sendLog($line, 'watcher', 'ERROR');
 					}
 				}
 				$positions[$file] = ftell($handle);
-				fclose($hadnle);
+				fclose($handle);
 			}
 		}else {
 			$positions[$file] = $position;
