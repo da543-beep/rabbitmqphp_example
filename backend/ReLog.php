@@ -1,11 +1,10 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 use PhpAmqpLib\Connection\AMQPStreamConnection;
-$queueName = getenv('LOG_QUEUE');
-if (!$queueName){
-	die("Queue required\n");
-}
-$connection = new AMQPStreamConnection(getenv('RABBITMQ_HOST') ?: 'localhost', 5672, 'test', getenv('RABBITMQ_PASSWORD'), 'testHost');
+$config = parse_ini_file(__DIR__ . '/logging.ini', true);
+$settings = $config['logging'];
+$queueName = $settings['queue'] ?? '';
+$connection = new AMQPStreamConnection($settings['host'], (int)$settings['port'], $settings['username'], $settings['password'], $settings['vhost']);
 $channel = $connection->channel();
 $channel->exchange_declare('LoggingExchange', 'fanout', false, true, false);
 $channel->queue_declare($queueName, false, true, false, false);

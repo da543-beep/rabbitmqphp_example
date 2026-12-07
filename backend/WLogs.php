@@ -1,60 +1,46 @@
 <?php
 require_once __DIR__ .'/SdLog.php';
-$paths = explode (':', getenv('W_Logs') ?: '');
-$files = [];
-foreach ($paths as $path) {
-	if ($path === ''){
+$config = parse_ini_file(__DIR__ . '/logging.ini', true);
+$watchFiles = $config['logging']['watch_file'] ?? '';
+$files = explode(':', $watchFiles);
+$position = [];
+foreach ($files as $files) {
+	$file = trim ($file);
+	if  (!is_file($file) || !is_readable($file)) {
 		continue;
 	}
-	if (!is_readable($path)){
-		error_log("Cannot read log: $path");
-		continue;
-	}
-	$files[$path] = filesize($path);
+	$postions[$file] = filesize($file);
 }
 
-if (!$files) {
-	die("No files reable\n");
+if (empty($postions)) {
+	die ("No files readable\n");
 }
-echo "Monitoring" . count($files) . "log files\n";
+echo "Watching log files \n";
+
 while (true) {
-	foreach ($files as $path => $offset) {
-		clearstatcache(true, $path);
-		if (!is_readable($path)){
-			continue;
+	foreach ($postions as $file => $positon){
+		clearstatcache(true, $file);
+		$size = filesize($file);
+		if ($size < $position) {
+			$position = 0;
 		}
-						
-		$size = filesize($path);
-		if ($size < $offset) {
-		$offset = 0;
-		}
-		if ($size <= $offset){
-			continue;
-		}
-		$handle = fopen($path, 'r');
-		if (!$handle) {
-		continue;
-		}
-		fseek($handle, $offset);
-		while(($line = fgets($handle)) !== false) {
-			$newOffset = ftell($handle);
-
-			if (!str_ends_with($line, "\n")){
-				break;
-			}
-			$line = trim($line);
-			if ($line != ''){
-				$level = preg_match( '/error|failed|fatal|exception/i', $line) ? 'ERROR' : 'INFO';
-				if (!sendLog($line, basename($path), $level)){
-					break;
+		if ($size > $position) {
+			$handle = fopen($file, 'r');
+			if ($handle != false){
+				fseek($handle, $position);
+				while (($line = fgets($hadnle)) !== false) {
+					$line = trim($line);
+					if ($line !== '') {
+						SdLog($line, 'watcher', 'ERROR');
+					}
 				}
+				$positions[$file] = ftell($handle);
+				fclose($hadnle);
 			}
-			$offset = $newOffset;
+		}else {
+			$positions[$file] = $position;
 		}
-		fclose($handle);
-		$files[$path] = $offset;
-	    }
-		sleep(2);
+	}
+	sleep(1);
 }
- 
 ?>

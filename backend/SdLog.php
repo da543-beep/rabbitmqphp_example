@@ -5,10 +5,10 @@ use PhpAmqpLib\Connection\AMQPStreamConnection;
 use PhpAmqpLib\Message\AMQPMessage;
 
 function sendLog($message, $service = 'system', $level = 'ERROR'){
-	$connection = null;
-	$channel = null;
+	$config = parse_ini_file(__DIR__ . '/logging.ini', true);
+	$settings = $config['logging'];
 	try {
-		$connection = new AMQPStreamConnection( getenv('RABBITMQ_HOST') ?: 'localhost', 5672, 'test', getenv('RABBITMQ_PASSWORD'),  'testHost');
+		$connection = new AMQPStreamConnection($settings['host'], (int)$settings['port'], $settings['username'], $settings['password'], $settings['vhost']);
 		$channel = $connection->channel();
 		$channel->exchange_declare('LoggingExchange', 'fanout', false, true, false);
 		$log = [ 'timestamp' => date ('Y-m-d H:i:s'), 'hostname' => gethostname(), 'service' => $service, 'level' => $level, 'message' => $message];
