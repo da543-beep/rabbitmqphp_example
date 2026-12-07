@@ -32,7 +32,7 @@ echo "next version of $NAME is $VERSION"
 
 FILE=$HOME/bundles/$NAME-$VERSION.tgz
 
-ssh "$DEVHOST" "tar -czf - -C "$DEVDIR" --exclude='*.swp' --exclude='logs' -T -" <"$LIST" > "$FILE"
+ssh "$DEVHOST" "tar -czf - -C "$DEVDIR" --exclude='*.swp' --exclude='logs' --exclude='logging.ini' --exclude='database.ini' -T -" <"$LIST" > "$FILE"
 
 echo "created file $FILE"
 
