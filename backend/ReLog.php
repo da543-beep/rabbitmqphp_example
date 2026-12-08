@@ -3,7 +3,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 use PhpAmqpLib\Connection\AMQPStreamConnection;
 $config = parse_ini_file(__DIR__ . '/logging.ini', true);
 $settings = $config['logging'];
-$queueName = $settings['queue'] ?? '';
+$queueName = ($settings['queue'] ?? 'LoggingQueue') . ' ' . gethostname();
 $connection = new AMQPStreamConnection($settings['host'], (int)$settings['port'], $settings['username'], $settings['password'], $settings['vhost']);
 $channel = $connection->channel();
 $channel->exchange_declare('LoggingExchange', 'fanout', false, true, false);

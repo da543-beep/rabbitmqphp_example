@@ -443,6 +443,12 @@ function doGetReview($game_id){
 	}
 }
 
+function doTestLog() {
+	echo "HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!";
+	throw new Exception("Intentional error Logging Testing");
+	return array("returnCode"=> 0, "Message" => "Log testing worked Nice");
+}
+
 function doGetRecommendations($user_name, $genre){
 	echo "this shit better work";
 	$db = getDB();
@@ -563,6 +569,9 @@ function requestProcessor($request)
 		$result = SendMFACode($request['username']);
 		echo "replying: ". json_encode(result . PHP_EOL);
 		return $result;
+		break;
+	case 'logging':
+		return doTestLog();
 		break;
 	default:
 		echo "Unknown Request Type";
