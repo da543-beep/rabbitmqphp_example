@@ -31,6 +31,7 @@ while (true) {
 				while (($line = fgets($handle)) !== false) {
 					$line = trim($line);
 					if ($line !== '') {
+						echo "Detected error: " . $line . "\n";
 						sendLog($line, 'watcher', 'ERROR');
 					}
 				}
