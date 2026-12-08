@@ -1,0 +1,21 @@
+TEST ERROR FROM QA
+TEST ERROR FROM QA
+TEST ERROR FROM QA
+
+
+database listener started, waiting for requests...
+received request of type: Login
+Logged in user: emailtest
+replying: {"success":true,"username":"emailtest","email":"dp848@njit.edu","session_key":"5993cb0d8e3e2c372bcd4e4bfe6aaeffb5dd80dc598f11290addad80edb45f2e"}
+received request of type: validate_session
+Valid session for user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: validate_session
+Valid session for user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: get_library
+Library for emailtest: 4 games
+replying: {"success":true,"count":4,"games":[{"gameID":122475,"name":"Full Quiet","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/co2q7c.jpg","genre":"Platform, Puzzle, Adventure","platform":"PC (Microsoft Windows), Xbox One, Nintendo Entertainment System, Nintendo Switch","releaseDate":"Jul 07, 2023, Jul 07, 2023, Jul 07, 2023, Jul 07, 2023","added_at":"2026-12-04 04:14:31"},{"gameID":410365,"name":"Zumba: Marble Jungle Adventure","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/cociww.jpg","genre":"Puzzle, Arcade, Card & Board Game","platform":"Nintendo Switch","releaseDate":"Jul 23, 2026","added_at":"2026-12-02 19:37:28"},{"gameID":99016,"name":"Magic League","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/cobfuq.jpg","genre":"Indie","platform":"PC (Microsoft Windows)","releaseDate":"Apr 30, 2018","added_at":"2026-12-02 19:37:13"},{"gameID":377127,"name":"Zoop World","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/coatvr.jpg","genre":"Strategy, Indie","platform":"","releaseDate":"","added_at":"2026-11-16 17:24:54"}]}
+received request of type: validate_session
+Valid session for user: emailtest
+replying: {"success":true,"username":"emailtest"}
