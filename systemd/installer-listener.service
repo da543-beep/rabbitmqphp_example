@@ -1,0 +1,14 @@
+[Unit]
+
+Description=runs instller listener on start
+After=network-online.target rabbitmq-server.service
+Wants=network-online.target rabbitmq-server.service
+
+[Service]
+User=rahid-ahmed
+WorkingDirectory=/home/rahid-ahmed/it490project/rabbitmqphp_example/deploy
+ExecStart=/usr/bin/php /home/rahid-ahmed/it490project/rabbitmqphp_example/deploy/installerListener.php DMZ-qa
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
