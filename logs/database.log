@@ -19,3 +19,186 @@ replying: {"success":true,"count":4,"games":[{"gameID":122475,"name":"Full Quiet
 received request of type: validate_session
 Valid session for user: emailtest
 replying: {"success":true,"username":"emailtest"}
+received request of type: logout
+Logged out user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: Login
+Logged in user: emailtest
+replying: {"success":true,"username":"emailtest","email":"dp848@njit.edu","session_key":"efaf139f605e8e0c28cf478b812f3a08c421b81bbefc6b57da2b5dfcbc95c572"}
+received request of type: validate_session
+Valid session for user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: logout
+Logged out user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: Login
+Failed login for user: test
+replying: {"success":false,"message":"Login failed"}
+
+
+database listener started, waiting for requests...
+received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+
+database listener started, waiting for requests...
+received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+
+database listener started, waiting for requests...
+received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+
+database listener started, waiting for requests...
+received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+
+database listener started, waiting for requests...
+
+
+database listener started, waiting for requests...
+received request of type: validate_session
+Invalid session
+replying: {"success":false,"message":"Session expired or invalid"}
+received request of type: validate_session
+Invalid session
+replying: {"success":false,"message":"Session expired or invalid"}
+received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: Login
+Logged in user: emailtest
+replying: {"success":true,"username":"emailtest","email":"dp848@njit.edu","session_key":"bcaf739069c1833b4efcecb1b4ae927c524cb6d6e3cd2c23c7df81aa576e1155"}
+received request of type: validate_session
+Valid session for user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: validate_session
+Valid session for user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: get_library
+Library for emailtest: 4 games
+replying: {"success":true,"count":4,"games":[{"gameID":122475,"name":"Full Quiet","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/co2q7c.jpg","genre":"Platform, Puzzle, Adventure","platform":"PC (Microsoft Windows), Xbox One, Nintendo Entertainment System, Nintendo Switch","releaseDate":"Jul 07, 2023, Jul 07, 2023, Jul 07, 2023, Jul 07, 2023","added_at":"2026-12-04 04:14:31"},{"gameID":410365,"name":"Zumba: Marble Jungle Adventure","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/cociww.jpg","genre":"Puzzle, Arcade, Card & Board Game","platform":"Nintendo Switch","releaseDate":"Jul 23, 2026","added_at":"2026-12-02 19:37:28"},{"gameID":99016,"name":"Magic League","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/cobfuq.jpg","genre":"Indie","platform":"PC (Microsoft Windows)","releaseDate":"Apr 30, 2018","added_at":"2026-12-02 19:37:13"},{"gameID":377127,"name":"Zoop World","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/coatvr.jpg","genre":"Strategy, Indie","platform":"","releaseDate":"","added_at":"2026-11-16 17:24:54"}]}
+received request of type: logout
+Logged out user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+
+database listener started, waiting for requests...
+received request of type: Login
+Logged in user: emailtest
+replying: {"success":true,"username":"emailtest","email":"dp848@njit.edu","session_key":"4c497572f625d76ed27056d9028a99c5e069dc7a72ba9794e2d6f9c21dbd3a69"}
+received request of type: validate_session
+Valid session for user: emailtest
+replying: {"success":true,"username":"emailtest"}
+received request of type: logout
+Logged out user: emailtest
+replying: {"success":true,"username":"emailtest"}
+PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+#1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+#2 [internal function]: rabbitMQServer->process_message()
+#3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+#4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+#1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#2 {main}
+PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+#1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+#2 [internal function]: rabbitMQServer->process_message()
+#3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+#4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+#1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#2 {main}
+PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+#1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+#2 [internal function]: rabbitMQServer->process_message()
+#3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+#4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+#1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#2 {main}
+PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+#1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+#2 [internal function]: rabbitMQServer->process_message()
+#3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+#4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+#1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#2 {main}
+PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+#1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+#2 [internal function]: rabbitMQServer->process_message()
+#3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+#4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+#1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#2 {main}
+PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+#1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+#2 [internal function]: rabbitMQServer->process_message()
+#3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+#4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+Stack trace:
+#0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+#1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+#2 {main}

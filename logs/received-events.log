@@ -7,3 +7,222 @@
 [2026-12-08 16:38:00] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
 [2026-12-08 16:38:05] [DamienRabbit-qa] [watcher] [ERROR] Library for emailtest: 4 games
 [2026-12-08 16:38:11] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 16:40:44] [DamienRabbit-qa] [watcher] [ERROR] Logged out user: emailtest
+[2026-12-08 16:48:07] [DamienRabbit-qa] [watcher] [ERROR] Logged in user: emailtest
+[2026-12-08 16:48:09] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 16:52:23] [DamienRabbit-qa] [watcher] [ERROR] Logged out user: emailtest
+[2026-12-08 16:58:05] [DamienRabbit-qa] [watcher] [ERROR] Failed login for user: test
+[2026-12-08 17:04:14] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:06:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:09:20] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:15:52] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:24:32] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 17:26:34] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:28:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 16:31:41] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 16:35:04] [DamienRabbit-qa] [watcher] [ERROR] received request of type: Login
+[2026-12-08 16:35:05] [DamienRabbit-qa] [watcher] [ERROR] Logged in user: emailtest
+[2026-12-08 16:35:05] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest","email":"dp848@njit.edu","session_key":"5993cb0d8e3e2c372bcd4e4bfe6aaeffb5dd80dc598f11290addad80edb45f2e"}
+[2026-12-08 16:35:07] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 16:35:07] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 16:35:07] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 16:38:00] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 16:38:00] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 16:38:00] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 16:38:05] [DamienRabbit-qa] [watcher] [ERROR] received request of type: get_library
+[2026-12-08 16:38:05] [DamienRabbit-qa] [watcher] [ERROR] Library for emailtest: 4 games
+[2026-12-08 16:38:05] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"count":4,"games":[{"gameID":122475,"name":"Full Quiet","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/co2q7c.jpg","genre":"Platform, Puzzle, Adventure","platform":"PC (Microsoft Windows), Xbox One, Nintendo Entertainment System, Nintendo Switch","releaseDate":"Jul 07, 2023, Jul 07, 2023, Jul 07, 2023, Jul 07, 2023","added_at":"2026-12-04 04:14:31"},{"gameID":410365,"name":"Zumba: Marble Jungle Adventure","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/cociww.jpg","genre":"Puzzle, Arcade, Card & Board Game","platform":"Nintendo Switch","releaseDate":"Jul 23, 2026","added_at":"2026-12-02 19:37:28"},{"gameID":99016,"name":"Magic League","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/cobfuq.jpg","genre":"Indie","platform":"PC (Microsoft Windows)","releaseDate":"Apr 30, 2018","added_at":"2026-12-02 19:37:13"},{"gameID":377127,"name":"Zoop World","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/coatvr.jpg","genre":"Strategy, Indie","platform":"","releaseDate":"","added_at":"2026-11-16 17:24:54"}]}
+[2026-12-08 16:38:11] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 16:38:11] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 16:38:11] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 16:40:44] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logout
+[2026-12-08 16:40:44] [DamienRabbit-qa] [watcher] [ERROR] Logged out user: emailtest
+[2026-12-08 16:40:44] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 16:48:07] [DamienRabbit-qa] [watcher] [ERROR] received request of type: Login
+[2026-12-08 16:48:07] [DamienRabbit-qa] [watcher] [ERROR] Logged in user: emailtest
+[2026-12-08 16:48:07] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest","email":"dp848@njit.edu","session_key":"efaf139f605e8e0c28cf478b812f3a08c421b81bbefc6b57da2b5dfcbc95c572"}
+[2026-12-08 16:48:09] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 16:48:09] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 16:48:09] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 16:52:23] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logout
+[2026-12-08 16:52:23] [DamienRabbit-qa] [watcher] [ERROR] Logged out user: emailtest
+[2026-12-08 16:52:23] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 16:58:05] [DamienRabbit-qa] [watcher] [ERROR] received request of type: Login
+[2026-12-08 16:58:05] [DamienRabbit-qa] [watcher] [ERROR] Failed login for user: test
+[2026-12-08 16:58:05] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":false,"message":"Login failed"}
+[2026-12-08 17:03:30] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 17:04:14] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:04:14] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:06:31] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:06:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:08:07] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:08:07] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:09:20] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:09:20] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:15:52] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:15:52] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:19:12] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:19:12] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:24:32] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 17:24:55] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:24:55] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:26:34] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:26:34] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:28:22] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:28:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:34:00] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 17:34:09] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:34:10] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:34:45] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:34:45] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:36:13] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 17:37:26] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:37:26] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:38:15] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:38:15] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:38:48] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 17:43:46] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 17:48:01] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 17:48:01] [DamienRabbit-qa] [watcher] [ERROR] Invalid session
+[2026-12-08 17:48:01] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":false,"message":"Session expired or invalid"}
+[2026-12-08 17:48:14] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 17:48:14] [DamienRabbit-qa] [watcher] [ERROR] Invalid session
+[2026-12-08 17:48:14] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":false,"message":"Session expired or invalid"}
+[2026-12-08 17:48:32] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:48:32] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:51:50] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:51:50] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:51:51] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:51:51] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:51:52] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:51:52] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:56:25] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:56:25] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:56:45] [DamienRabbit-qa] [watcher] [ERROR] received request of type: Login
+[2026-12-08 17:56:45] [DamienRabbit-qa] [watcher] [ERROR] Logged in user: emailtest
+[2026-12-08 17:56:45] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest","email":"dp848@njit.edu","session_key":"bcaf739069c1833b4efcecb1b4ae927c524cb6d6e3cd2c23c7df81aa576e1155"}
+[2026-12-08 17:56:46] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 17:56:46] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 17:56:46] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 17:56:48] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 17:56:48] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 17:56:48] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 17:56:50] [DamienRabbit-qa] [watcher] [ERROR] received request of type: get_library
+[2026-12-08 17:56:50] [DamienRabbit-qa] [watcher] [ERROR] Library for emailtest: 4 games
+[2026-12-08 17:56:50] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"count":4,"games":[{"gameID":122475,"name":"Full Quiet","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/co2q7c.jpg","genre":"Platform, Puzzle, Adventure","platform":"PC (Microsoft Windows), Xbox One, Nintendo Entertainment System, Nintendo Switch","releaseDate":"Jul 07, 2023, Jul 07, 2023, Jul 07, 2023, Jul 07, 2023","added_at":"2026-12-04 04:14:31"},{"gameID":410365,"name":"Zumba: Marble Jungle Adventure","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/cociww.jpg","genre":"Puzzle, Arcade, Card & Board Game","platform":"Nintendo Switch","releaseDate":"Jul 23, 2026","added_at":"2026-12-02 19:37:28"},{"gameID":99016,"name":"Magic League","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/cobfuq.jpg","genre":"Indie","platform":"PC (Microsoft Windows)","releaseDate":"Apr 30, 2018","added_at":"2026-12-02 19:37:13"},{"gameID":377127,"name":"Zoop World","URL":"https:\/\/images.igdb.com\/igdb\/image\/upload\/t_thumb\/coatvr.jpg","genre":"Strategy, Indie","platform":"","releaseDate":"","added_at":"2026-11-16 17:24:54"}]}
+[2026-12-08 17:57:06] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logout
+[2026-12-08 17:57:06] [DamienRabbit-qa] [watcher] [ERROR] Logged out user: emailtest
+[2026-12-08 17:57:06] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 17:57:22] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:57:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:22] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:57:23] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:57:23] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:57:29] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:57:29] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:29] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:29] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:29] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:29] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:29] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:31] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:57:32] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logging
+[2026-12-08 17:57:32] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!received request of type: logging
+[2026-12-08 17:57:32] [DamienRabbit-qa] [watcher] [ERROR] HELLO TESTING TO SEE IF LOGGING WORKS ANYONE HOME??!?!
+[2026-12-08 17:57:54] [DamienRabbit-qa] [watcher] [ERROR] database listener started, waiting for requests...
+[2026-12-08 17:58:10] [DamienRabbit-qa] [watcher] [ERROR] received request of type: Login
+[2026-12-08 17:58:11] [DamienRabbit-qa] [watcher] [ERROR] Logged in user: emailtest
+[2026-12-08 17:58:11] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest","email":"dp848@njit.edu","session_key":"4c497572f625d76ed27056d9028a99c5e069dc7a72ba9794e2d6f9c21dbd3a69"}
+[2026-12-08 17:58:11] [DamienRabbit-qa] [watcher] [ERROR] received request of type: validate_session
+[2026-12-08 17:58:12] [DamienRabbit-qa] [watcher] [ERROR] Valid session for user: emailtest
+[2026-12-08 17:58:12] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 17:58:40] [DamienRabbit-qa] [watcher] [ERROR] received request of type: logout
+[2026-12-08 17:58:40] [DamienRabbit-qa] [watcher] [ERROR] Logged out user: emailtest
+[2026-12-08 17:58:40] [DamienRabbit-qa] [watcher] [ERROR] replying: {"success":true,"username":"emailtest"}
+[2026-12-08 18:06:54] [rahidQA] [system] [ERROR] THIS IS AN INTENTIONAL ERROR
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #2 [internal function]: rabbitMQServer->process_message()
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:12:03] [DamienRabbit-qa] [watcher] [ERROR] #2 {main}
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #2 [internal function]: rabbitMQServer->process_message()
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:14:44] [DamienRabbit-qa] [watcher] [ERROR] #2 {main}
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] #2 [internal function]: rabbitMQServer->process_message()
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] #3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] #4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] #5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+[2026-12-08 18:14:55] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:14:56] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+[2026-12-08 18:14:56] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:14:56] [DamienRabbit-qa] [watcher] [ERROR] #2 {main}
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #2 [internal function]: rabbitMQServer->process_message()
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:16:05] [DamienRabbit-qa] [watcher] [ERROR] #2 {main}
+[2026-12-08 18:17:10] [DamienRabbit-qa] [watcher] [ERROR] PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+[2026-12-08 18:17:10] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:17:10] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+[2026-12-08 18:17:10] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+[2026-12-08 18:17:10] [DamienRabbit-qa] [watcher] [ERROR] #2 [internal function]: rabbitMQServer->process_message()
+[2026-12-08 18:17:10] [DamienRabbit-qa] [watcher] [ERROR] #3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+[2026-12-08 18:17:11] [DamienRabbit-qa] [watcher] [ERROR] #4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:17:11] [DamienRabbit-qa] [watcher] [ERROR] #5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+[2026-12-08 18:17:11] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:17:11] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+[2026-12-08 18:17:11] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:17:11] [DamienRabbit-qa] [watcher] [ERROR] #2 {main}
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] PHP Fatal error:  Failed to start request processor: Exception: Intentional error Logging Testing in /home/da543/git/rabbitmqphp_example/backend/database_listener.php:448
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(574): doTestLog()
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(93): requestProcessor()
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] #2 [internal function]: rabbitMQServer->process_message()
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] #3 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(122): AMQPQueue->consume()
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] #4 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] #5 {main} in /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc on line 132
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] Stack trace:
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] #0 /home/da543/git/rabbitmqphp_example/rabbitMQLib.inc(132): trigger_error()
+[2026-12-08 18:17:21] [DamienRabbit-qa] [watcher] [ERROR] #1 /home/da543/git/rabbitmqphp_example/backend/database_listener.php(589): rabbitMQServer->process_requests()
+[2026-12-08 18:17:22] [DamienRabbit-qa] [watcher] [ERROR] #2 {main}
