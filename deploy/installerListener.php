@@ -17,9 +17,13 @@ if (isset($section['INSTALL_DIR'])) {
 	$repoDir=$section['INSTALL_DIR'];
 }
 
+if (!preg_match('/^[A-Za-z0-9_-]+$/', $name) || !ctype_digit((string)$version)) {
+	echo "incorrect name or version format" . PHP_EOL;
+	return array('status' => 'fail', 'message' => "bundle failed to install");
+}
 
 $file= "/tmp/" . $name . "-" . $version . ".tgz";
-$cmd= "cd " . $repoDir . " && tar -xzf " . $file;
+$cmd= "cd " . $repoDir . " && tar -xzf " . escapeshellarg($file);
 exec($cmd, $output, $code);
 if ( $code == 0)
   return array('status' => 'ok', 'message' => "bundle $name-$version was installed");
