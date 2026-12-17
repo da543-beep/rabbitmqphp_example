@@ -25,7 +25,15 @@ if [ ! -f "$LIST" ]; then
 	exit 1
 fi
 
+if [[ ! "$NAME" =~ ^[A-Za-z0-9_-]+$ ]]; then
+         echo "invalid bundle name"
+         exit 1
+fi
 
+ if [[ ! "$VERSION" =~ ^[0-9]+$ ]]; then
+         echo "invalid version"
+         exit 1
+fi
 VERSION=$(mysql bundles -N -e "select coalesce(max(version), 0) + 1 from versions where bundle_name = '$NAME';")
 
 echo "next version of $NAME is $VERSION"

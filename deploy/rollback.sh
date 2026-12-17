@@ -3,6 +3,12 @@ set -e
 
 NAME=$1
 TARGET=$2
+
+if [[ ! "$NAME" =~ ^[A-Za-z0-9_-]+$ ]]; then
+          echo "invalid bundle name"
+          exit 1
+fi
+
 VERSION=$(mysql bundles -N -e "select version from versions where bundle_name = '$NAME' and status = 'passed' order by version desc limit 1;")
 
 if [ -z "$VERSION" ]; then
